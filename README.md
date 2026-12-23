@@ -18,7 +18,8 @@
 | `ninja.exe` | Ninja 高速构建工具 |
 | `python-3.14.4-amd64.exe` | Python 3（运行设备树 / 符号表 / 链接脚本工具，无需额外 pip 包） |
 | `xpack-arm-none-eabi-gcc/` | **定制版 ARM GCC 13.3.1（已启用单片机 TLS 支持，NativeAOT 必需）** |
-| `NuttX.VsExtension.vsix` | Visual Studio 2026 插件（已内置新版 NuttX SDK 管理器与 CLI） |
+| `ICS.EmbeddedStudio.VsExtension.vsix` | Visual Studio 2026 插件（已内置 ICS 嵌入式工作台 GUI 与 CLI `ics-studio.exe`） |
+| `ICS.EmbeddedStudio.ProjectWizard.vsix` | Visual Studio 2026 项目创建向导与进程内硬件调试桥（MIEngine Debug Bridge） |
 
 ### 安装步骤
 
@@ -37,16 +38,16 @@
    - **重要**：首页底部务必勾选 **`Add python.exe to PATH`** 后再点击安装。
 5. **放置定制版 TLS `arm-none-eabi-gcc`**
    - 将整个 `xpack-arm-none-eabi-gcc/` 文件夹复制到固定且不含中文/空格的路径（例如 `D:\Tools\xpack-arm-none-eabi-gcc\`）。
-   - **无需**强行加入系统 `PATH`（避免与电脑上已有的 STM32CubeIDE / Keil 普通版 GCC 冲突），下一步在 SDK 管理器里显式指定即可。
+   - **无需**强行加入系统 `PATH`（避免与电脑上已有的 STM32CubeIDE / Keil 普通版 GCC 冲突），下一步在 ICS 嵌入式工作台里显式指定即可。
 6. **安装 Visual Studio 2026 插件**
-   - 先**关闭所有 Visual Studio 2026 窗口**，双击 `NuttX.VsExtension.vsix` 完成安装。
+   - 先**关闭所有 Visual Studio 2026 窗口**，依次双击 `ICS.EmbeddedStudio.VsExtension.vsix` 与 `ICS.EmbeddedStudio.ProjectWizard.vsix` 完成安装。
    - 如需命令行安装：
      ```powershell
-     & "C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\VSIXInstaller.exe" ".\NuttX.VsExtension.vsix"
+     & "C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\VSIXInstaller.exe" ".\ICS.EmbeddedStudio.VsExtension.vsix" ".\ICS.EmbeddedStudio.ProjectWizard.vsix"
      ```
-7. **在 SDK 管理器中指定 TLS 版 ARM GCC 并体检**
-   - 重新打开 Visual Studio 2026 → 顶部菜单 **`扩展 (Extensions)` → `NuttX SDK` → `打开 NuttX SDK 管理器`**；
-   - 切到左侧 **「工程与环境」** 页，在顶部 **环境体检** 卡片的 **`ARM GCC`** 行点击 **「指定目录」**，选中第 5 步放置的 `xpack-arm-none-eabi-gcc` 目录（会自动写入 `%LOCALAPPDATA%\NuttxSdk\nuttx-sdk.props`）；
+7. **在 ICS 嵌入式工作台中指定 TLS 版 ARM GCC 并体检**
+   - 重新打开 Visual Studio 2026 → 顶部菜单 **`扩展 (Extensions)` → `ICS 嵌入式工作台` → `打开 ICS 嵌入式工作台`**；
+   - 切到左侧 **「工程与环境」** 页，在顶部 **环境体检** 卡片的 **`ARM GCC`** 行点击 **「指定目录」**，选中第 5 步放置的 `xpack-arm-none-eabi-gcc` 目录（会自动写入 `%LOCALAPPDATA%\IcsStudio\ics-studio.props`）；
    - 确认 6 项基础工具（`Git`、`.NET SDK`、`ARM GCC`、`CMake`、`Ninja`、`Python 3`）全部亮绿灯，即可在 **「C# AOT SDK」** 或 **「在线包目录」** 中安装所需 SDK 与模块开始开发！
 
 ---
@@ -65,7 +66,8 @@ This repository bundles the Windows x64 host prerequisites and Visual Studio 202
 | `ninja.exe` | Ninja build tool |
 | `python-3.14.4-amd64.exe` | Python 3 (standard library only; no extra pip packages required) |
 | `xpack-arm-none-eabi-gcc/` | **Custom ARM GCC 13.3.1 built with MCU TLS support (required for NativeAOT)** |
-| `NuttX.VsExtension.vsix` | Visual Studio 2026 extension (bundles the NuttX SDK Manager GUI & CLI) |
+| `ICS.EmbeddedStudio.VsExtension.vsix` | Visual Studio 2026 extension (bundles the ICS Embedded Studio GUI & CLI `ics-studio.exe`) |
+| `ICS.EmbeddedStudio.ProjectWizard.vsix` | Visual Studio 2026 Project Wizard & in-process MIEngine Debug Bridge |
 
 ### Installation Steps
 
@@ -85,9 +87,9 @@ This repository bundles the Windows x64 host prerequisites and Visual Studio 202
 5. **Place the Custom TLS-Enabled `arm-none-eabi-gcc`**
    - Copy the `xpack-arm-none-eabi-gcc/` folder to a stable ASCII path without spaces (for example, `D:\Tools\xpack-arm-none-eabi-gcc\`).
    - You do **not** need to add it to system `PATH` (avoiding conflicts with standard STM32CubeIDE / Keil GCC toolchains).
-6. **Install the Visual Studio 2026 Extension**
-   - **Close all Visual Studio 2026 instances**, then double-click `NuttX.VsExtension.vsix` to install.
+6. **Install the Visual Studio 2026 Extensions**
+   - **Close all Visual Studio 2026 instances**, then double-click `ICS.EmbeddedStudio.VsExtension.vsix` and `ICS.EmbeddedStudio.ProjectWizard.vsix` to install.
 7. **Configure TLS ARM GCC & Verify Environment**
-   - Open Visual Studio 2026 → **`Extensions` → `NuttX SDK` → `Open NuttX SDK Manager`**.
-   - Go to the **Environment** tab, click **Browse** on the **ARM GCC** row in the **Environment Doctor** card, and select your `xpack-arm-none-eabi-gcc` directory (saved to `%LOCALAPPDATA%\NuttxSdk\nuttx-sdk.props`).
+   - Open Visual Studio 2026 → **`Extensions` → `ICS Embedded Studio` → `Open ICS Embedded Studio`**.
+   - Go to the **Environment** tab, click **Browse** on the **ARM GCC** row in the **Environment Doctor** card, and select your `xpack-arm-none-eabi-gcc` directory (saved to `%LOCALAPPDATA%\IcsStudio\ics-studio.props`).
    - Confirm all 6 checks (`Git`, `.NET SDK`, `ARM GCC`, `CMake`, `Ninja`, `Python 3`) are green, then install the **C# AOT SDK** or firmware modules to start building!
