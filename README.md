@@ -1,4 +1,4 @@
-# NuttX Host Tools (Windows x64)
+# ICS Host Tools (Windows x64)
 
 [English](#english) | [中文](#中文)
 
